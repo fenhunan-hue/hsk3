@@ -8,7 +8,7 @@
 .home{display:inline-flex;align-items:center;min-height:48px;color:var(--red);font-weight:600;text-decoration:none}
 button,.btn{font:inherit;font-weight:600;min-height:48px;padding:8px 18px;border:1px solid var(--line);border-radius:8px;background:transparent;color:var(--ink);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}.go{background:var(--red);border-color:var(--red);color:var(--on)}button:disabled{opacity:.5;cursor:default}button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--sel);outline-offset:2px}
 table{border-collapse:collapse;width:100%;margin:0 0 16px}td{padding:9px 8px 9px 0;border-top:1px solid var(--line);vertical-align:top}td:last-child{text-align:right;white-space:nowrap;font-weight:600}
-#top{position:sticky;top:0;z-index:7;background:var(--bg);border-bottom:2px solid var(--red);display:none}#top>div{max-width:820px;margin:0 auto;padding:6px 16px;display:flex;gap:12px;align-items:center;min-height:56px}#top.on{display:block}#nm{font-weight:700;flex:1;line-height:1.2}#nm small{display:block;font-weight:400;color:var(--mute)}#tm{font-size:24px;font-weight:700;font-variant-numeric:tabular-nums}#tm.low{color:var(--red)}
+#top{position:sticky;top:0;z-index:7;background:var(--bg);border-bottom:2px solid var(--red);display:none}#top>div{max-width:820px;margin:0 auto;padding:6px 16px;display:flex;gap:12px;align-items:center;min-height:56px}#top.on{display:block}#nm{font-weight:700;flex:1;line-height:1.2}#nx{white-space:nowrap;padding:8px 12px}#nm small{display:block;font-weight:400;color:var(--mute)}#tm{font-size:24px;font-weight:700;font-variant-numeric:tabular-nums}#tm.low{color:var(--red)}
 .q{border-top:1px solid var(--line);padding:14px 0;scroll-margin-top:45vh}.q.now{background:var(--soft);margin:0 -10px;padding:14px 10px;border-radius:8px}.n{font-weight:700;color:var(--red);margin-right:8px}.zh{font-size:21px;line-height:1.5}
 .o{display:grid;gap:8px;margin-top:8px}.o.lt{grid-template-columns:repeat(6,1fr)}.o button{justify-content:flex-start;font-weight:400;font-size:20px;text-align:left}.o.lt button{justify-content:center;padding:0;font-weight:700;font-size:18px}.o button[aria-pressed=true]{background:var(--sel);border-color:var(--sel);color:light-dark(#fff,#161314)}.o b{margin-right:8px}
 .top{position:sticky;top:58px;z-index:5;background:var(--bg);max-height:40vh;overflow:auto;padding:6px 0;box-shadow:0 8px 12px -10px #0008}.top .zh{font-size:18px;line-height:1.45}.pg{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}.pg figure{margin:0;position:relative;border:1px solid var(--line);border-radius:6px;overflow:hidden;background:#fff}.pg img{display:block;width:100%}.pg figcaption{position:absolute;left:0;bottom:0;background:#fff;color:#b3261e;font-weight:700;padding:0 7px;line-height:22px}.sheet{display:block;max-width:100%;max-height:37vh;margin:0 auto}@media(min-width:700px){.pg{grid-template-columns:repeat(6,1fr)}}
@@ -20,7 +20,7 @@ input{font:26px/1 inherit;width:84px;height:52px;text-align:center;border:1px so
 body:has(#top.on) .lang{display:none}
 #ov{position:fixed;inset:0;z-index:20;background:#000a;display:none;place-items:center;padding:20px}#ov.on{display:grid}#ov>div{background:var(--bg);border-radius:12px;padding:22px;max-width:430px;width:100%}
 </style></head><body>
-<div id="top"><div><div id="nm" role="status"></div><div id="tm" role="timer"></div><button id="nx" hidden>Дальше</button></div></div>
+<div id="top"><div><div id="nm" role="status"></div><div id="tm" role="timer"></div><button id="nx" hidden>下一部分</button></div></div>
 <main class="w" id="m"></main><div id="ov" role="dialog" aria-modal="true"><div id="od"></div></div>
 <script>{
 const $=i=>document.getElementById(i),E=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -38,7 +38,7 @@ const dur=k=>F?.4:IDX[k][2]/6000;
 let wantPlay=0;
 const play=src=>new Promise(res=>{const end=()=>{wantPlay=0;AU.onended=AU.onerror=AU.onpause=null;res()};AU.onended=AU.onerror=end;wantPlay=1;AU.src=src;AU.playbackRate=AU.defaultPlaybackRate=F?16:1;
  AU.onpause=()=>{if(wantPlay&&!AU.ended)stuck()};AU.play().catch(()=>{if(wantPlay)stuck()})});
-function stuck(){ask('Запись остановилась','Нажми, чтобы продолжить.',[['Продолжить',()=>AU.play().catch(()=>stuck()),1]])}
+function stuck(){ask('录音停了','请点“继续”。',[['继续',()=>AU.play().catch(()=>stuck()),1]])}
 const wait=s=>new Promise(r=>setTimeout(r,(F?.03:s)*1000));
 let wl=null;const awake=async()=>{try{wl=await navigator.wakeLock.request('screen')}catch(e){}};document.addEventListener('visibilitychange',()=>{if(!document.hidden&&S&&S.stage&&S.stage!='end')awake()});
 /* ---------- окно ---------- */
@@ -46,18 +46,18 @@ function ask(h,t,b){$('od').innerHTML=`<h2 style="margin-top:0">${h}</h2><p>${t}
 /* ---------- задания ---------- */
 const btns=(id,o)=>{const lt=typeof o[0]=='string';return `<div class="o${lt?' lt':''}" role="group">${o.map(x=>{const l=lt?x:x.l;return `<button data-q="${id}" data-l="${l}" aria-pressed="${S.ans[id]===l}">${lt?l:`<b>${l}</b>${E(x.zh)}`}</button>`}).join('')}</div>`};
 const Q=(n,body,o)=>`<div class="q" id="k${n}"><div class="zh"><span class="n">${n}</span>${body}</div>${btns('q'+n,o)}</div>`;
-const sheet=(im,k)=>Array.isArray(IMG[im])?`<div class="pg">${IMG[im].map((u,i)=>`<figure><img src="${u}" alt="Картинка ${LET[i]}"><figcaption>${LET[i]}</figcaption></figure>`).join('')}</div>`:`<img class="sheet" src="${IMG[im]}" alt="Картинки">`;
+const sheet=(im,k)=>Array.isArray(IMG[im])?`<div class="pg">${IMG[im].map((u,i)=>`<figure><img src="${u}" alt="图片 ${LET[i]}"><figcaption>${LET[i]}</figcaption></figure>`).join('')}</div>`:`<img class="sheet" src="${IMG[im]}" alt="图片">`;
 const lq=()=>[...D.L3.map(q=>({n:q.n,o:q.o})),...(D.pass?D.pass.qs.map(q=>({n:q.n,o:q.o})):[])];
 const LV=[
-()=>`<h2>Часть 1 · 1–5</h2><p class="m">Послушай диалог и выбери подходящую картинку.</p><section><div class="top">${sheet('l1')}</div>${D.L1.filter(q=>q.n<6).map(q=>Q(q.n,'',[...LET])).join('')}</section>`,
-()=>`<h2>Часть 1 · 6–10</h2><p class="m">Послушай диалог и выбери подходящую картинку.</p><section><div class="top">${sheet('l2')}</div>${D.L1.filter(q=>q.n>5).map(q=>Q(q.n,'',[...'ABCDE'])).join('')}</section>`,
-()=>`<h2>Часть 2 · 11–20</h2><p class="m">Послушай диалог и вопрос, выбери ответ.</p>${D.L2.map(q=>Q(q.n,'',q.o)).join('')}`,
-()=>`<h2>Часть 3 · 21–30</h2><p class="m">Послушай запись и вопрос, выбери ответ.</p>${lq().map(q=>Q(q.n,'',q.o)).join('')}`];
-const RV=()=>`<h2>Часть 1 · 31–40</h2><p class="m">Найди подходящую реплику для каждого предложения.</p>${D.R1.map(G=>`<section><div class="top">${G.opts.map(o=>`<div class="zh"><b>${o.l}</b>　${E(o.zh)}</div>`).join('')}</div>${G.qs.map(q=>Q(q.n,E(q.zh),G.opts.map(o=>o.l))).join('')}</section>`).join('')}
-<h2>Часть 2 · 41–50</h2><p class="m">Выбери слово для пропуска.</p>${D.R2.map(G=>`<section><div class="top">${G.w.map(w=>`<span class="ch"><b>${w.l}</b> ${E(w.zh)}</span>`).join('')}</div>${G.qs.map(q=>Q(q.n,E(q.zh),G.w.map(w=>w.l))).join('')}</section>`).join('')}
-<h2>Часть 3 · 51–60</h2><p class="m">Прочитай текст и выбери ответ.</p>${D.R3.map(t=>`<section style="margin-top:18px"><div class="top"><div class="zh">${E(t.zh)}</div></div>${t.qs.map(q=>Q(q.n,'★ '+E(q.q),q.o)).join('')}</section>`).join('')}`;
-const WV=()=>`<h2>Часть 1 · 61–65</h2><p class="m">Напиши иероглиф по пиньиню.</p>${D.W1.map(w=>`<div class="q" id="k${w.n}"><div class="zh"><span class="n">${w.n}</span>${E(w.zh)}</div>${w.n=='例'?'':`<div class="row" style="align-items:center;margin-bottom:0"><span class="py" style="font-size:22px">${E(w.pin)}</span><input maxlength="2" data-t="w${w.n}" aria-label="Иероглиф" autocomplete="off" value="${E(S.ans['w'+w.n]||'')}"></div>`}</div>`).join('')}
-<h2>Часть 2 · 66–70</h2><p class="m">${D.W2.some(w=>w.img)?'Составь предложение по картинке с этим словом.':'Составь предложение с этим словом.'}</p>${D.W2.map(w=>`<div class="q" id="k${w.n}"><div class="zh"><span class="n">${w.n}</span>${E(w.w)}</div>${w.img?`<img class="pic" src="${IMG[w.img]}" alt="Картинка ${w.n}">`:''}${w.n=='例'?`<div class="zh">${E(w.s)}</div>`:`<textarea data-t="s${w.n}" aria-label="Твоё предложение">${E(S.ans['s'+w.n]||'')}</textarea>`}</div>`).join('')}`;
+()=>`<h2>第一部分　第 1–5 题</h2><p class="m">听对话，选择正确的图片。</p><section><div class="top">${sheet('l1')}</div>${D.L1.filter(q=>q.n<6).map(q=>Q(q.n,'',[...LET])).join('')}</section>`,
+()=>`<h2>第一部分　第 6–10 题</h2><p class="m">听对话，选择正确的图片。</p><section><div class="top">${sheet('l2')}</div>${D.L1.filter(q=>q.n>5).map(q=>Q(q.n,'',[...'ABCDE'])).join('')}</section>`,
+()=>`<h2>第二部分　第 11–20 题</h2><p class="m">听对话和问题，选择正确答案。</p>${D.L2.map(q=>Q(q.n,'',q.o)).join('')}`,
+()=>`<h2>第三部分　第 21–30 题</h2><p class="m">听录音和问题，选择正确答案。</p>${lq().map(q=>Q(q.n,'',q.o)).join('')}`];
+const RV=()=>`<h2>第一部分　第 31–40 题</h2><p class="m">选择合适的句子。</p>${D.R1.map(G=>`<section><div class="top">${G.opts.map(o=>`<div class="zh"><b>${o.l}</b>　${E(o.zh)}</div>`).join('')}</div>${G.qs.map(q=>Q(q.n,E(q.zh),G.opts.map(o=>o.l))).join('')}</section>`).join('')}
+<h2>第二部分　第 41–50 题</h2><p class="m">选词填空。</p>${D.R2.map(G=>`<section><div class="top">${G.w.map(w=>`<span class="ch"><b>${w.l}</b> ${E(w.zh)}</span>`).join('')}</div>${G.qs.map(q=>Q(q.n,E(q.zh),G.w.map(w=>w.l))).join('')}</section>`).join('')}
+<h2>第三部分　第 51–60 题</h2><p class="m">阅读短文，选择正确答案。</p>${D.R3.map(t=>`<section style="margin-top:18px"><div class="top"><div class="zh">${E(t.zh)}</div></div>${t.qs.map(q=>Q(q.n,'★ '+E(q.q),q.o)).join('')}</section>`).join('')}`;
+const WV=()=>`<h2>第一部分　第 61–65 题</h2><p class="m">看拼音，写汉字。</p>${D.W1.map(w=>`<div class="q" id="k${w.n}"><div class="zh"><span class="n">${w.n}</span>${E(w.zh)}</div>${w.n=='例'?'':`<div class="row" style="align-items:center;margin-bottom:0"><span class="py" style="font-size:22px">${E(w.pin)}</span><input maxlength="2" data-t="w${w.n}" aria-label="汉字" autocomplete="off" value="${E(S.ans['w'+w.n]||'')}"></div>`}</div>`).join('')}
+<h2>第二部分　第 66–70 题</h2><p class="m">${D.W2.some(w=>w.img)?'看图片，用词语写句子。':'用词语写句子。'}</p>${D.W2.map(w=>`<div class="q" id="k${w.n}"><div class="zh"><span class="n">${w.n}</span>${E(w.w)}</div>${w.img?`<img class="pic" src="${IMG[w.img]}" alt="图片 ${w.n}">`:''}${w.n=='例'?`<div class="zh">${E(w.s)}</div>`:`<textarea data-t="s${w.n}" aria-label="你的句子">${E(S.ans['s'+w.n]||'')}</textarea>`}</div>`).join('')}`;
 /* ---------- план аудирования ---------- */
 let LS=[],gap=12;
 function plan(){const p=[];const one=(v,q)=>p.push({v,n:q.n,k:q.a},{v,n:q.n,k:q.a,z:1});
@@ -67,20 +67,20 @@ function plan(){const p=[];const one=(v,q)=>p.push({v,n:q.n,k:q.a},{v,n:q.n,k:q.
 const after=x=>x.z?gap:x.e?6:1.5,left=i=>LS.slice(i).reduce((a,x)=>a+dur(x.k)+after(x),0);
 async function listen(){const me=++run;let v=-1;for(;S.step<LS.length;){const x=LS[S.step];if(x.v!==v){v=x.v;$('m').innerHTML=LV[v]();scrollTo(0,0);await wait(F?0:v&&S.step?3:5);if(me!=run)return}
   setEnd(left(S.step));document.querySelectorAll('.now').forEach(e=>e.classList.remove('now'));const c=x.n&&$('k'+x.n);if(c){c.classList.add('now');c.scrollIntoView({block:'nearest',behavior:'smooth'})}
-  $('nm').innerHTML=`Аудирование <small>${x.e?'Пример':'Задание '+x.n}</small>`;
+  $('nm').innerHTML=`听力 <small>${x.e?'例题':`第 ${x.n} 题`}</small>`;
   await play(url(x.k));if(me!=run)return;S.step++;save();await wait(after(x));if(me!=run)return}
  stage('C')}
 /* ---------- время ---------- */
 function setEnd(s){S.end=Date.now()+s*1000;save()}
 function clock(on,done){clearInterval(tick);$('tm').textContent='';if(!on)return;const f=()=>{const r=(S.end-Date.now())/1000;$('tm').textContent=mm(r);$('tm').classList.toggle('low',r<60);if(r<=0&&done){clearInterval(tick);done()}};f();tick=setInterval(f,250)}
 /* ---------- этапы ---------- */
-const ORD=['L','C','R','W'],MIN={C:5,R:30,W:20},TITLE={C:'Проверь ответы аудирования',R:'Чтение',W:'Письмо'};
+const ORD=['L','C','R','W'],MIN={C:5,R:30,W:20},TITLE={C:'检查听力答案',R:'阅读',W:'书写'};
 const next={C:'R',R:'W',W:'B'};
 function stage(st,keep){run++;AU.onended=AU.onpause=null;wantPlay=0;AU.pause();S.stage=st;if(!keep){S.end=Date.now()+(MIN[st]?MIN[st]*60:left(S.step))*1000;save()}
  const nx=$('nx');nx.hidden=true;$('top').classList.toggle('on',st!='end'&&st!='B');awake();
  if(st=='L'){clock(1);listen();return}
- if(MIN[st]){$('nm').textContent=TITLE[st];$('m').innerHTML=st=='C'?LV.map(f=>f()).join(''):st=='R'?RV():WV();scrollTo(0,0);nx.hidden=false;nx.textContent='Дальше';
-  nx.onclick=()=>{const ids=need(st),e=ids.filter(i=>!S.ans[i]);ask('Закончить эту часть?',e.length?`Без ответа: ${e.map(i=>i.slice(1)).join(', ')}`:'Вернуться к ней будет нельзя.',[['Остаться'],['Закончить',()=>stage(next[st]),1]])};
+ if(MIN[st]){$('nm').textContent=TITLE[st];$('m').innerHTML=st=='C'?LV.map(f=>f()).join(''):st=='R'?RV():WV();scrollTo(0,0);nx.hidden=false;nx.textContent='下一部分';
+  nx.onclick=()=>{const ids=need(st),e=ids.filter(i=>!S.ans[i]);ask('结束这一部分吗？',(e.length?`没做的题：${e.map(i=>i.slice(1)).join('、')}。`:'')+'结束以后不能回来。',[['返回'],['结束',()=>stage(next[st]),1]])};
   clock(1,()=>{$('ov').classList.remove('on');stage(next[st])});return}
  clock(0);if(st=='B'){if(!D.S1)return finish();brk();return}
  if(st=='S'){speak();return}result()}
@@ -96,12 +96,12 @@ function mic(s){ST=s;CH=[];try{MR=new MediaRecorder(s);MR.ondataavailable=e=>e.d
 const rOn=()=>{if(!MR)return;try{MR.state=='inactive'?MR.start():MR.resume()}catch(e){}},rOff=()=>{if(MR&&MR.state=='recording')try{MR.pause()}catch(e){}};
 const bye=e=>{e.preventDefault();e.returnValue=''};
 async function speak(){const me=++run,ok=()=>me==run;addEventListener('beforeunload',bye);
- const scr=(n,h,s,c)=>{$('nm').innerHTML=`Говорение <small>Задание ${n}</small>`;$('m').innerHTML=`<div class="big">${h}<div class="st${c?' rec':''}">${s}</div><div class="c" id="cd"></div></div>`};
+ const scr=(n,h,s,c)=>{$('nm').innerHTML=`口语 <small>第 ${n} 题</small>`;$('m').innerHTML=`<div class="big">${h}<div class="st${c?' rec':''}">${s}</div><div class="c" id="cd"></div></div>`};
  const cd=async(sec)=>{const e=Date.now()+(F?.05:sec)*1000;while(Date.now()<e&&ok()){$('cd').textContent=mm((e-Date.now())/1000);await new Promise(r=>setTimeout(r,F?10:200))}};
- const ans=async(n,h,sec)=>{scr(n,h,'Приготовься','');await play(wav);if(!ok())return;scr(n,h,'● Говори',1);rOn();await cd(sec);rOff()};
- for(const x of D.S1){scr(x.n,'','🔊 Слушай','');await wait(1.5);if(!ok())return;await play(url(x.a));await ans(x.n,'',10);await wait(1.5);if(!ok())return}
- for(const x of D.S2){const h=`<img class="pic" src="${IMG[x.img]}" alt="Картинка ${x.n}">`;scr(x.n,h,'Посмотри на картинку','');await wait(3);if(!ok())return;await ans(x.n,h,15);await wait(1.5);if(!ok())return}
- for(const x of D.S3){const h=`<p class="zh">${E(x.q)}</p>`;scr(x.n,h,'🔊 Слушай','');await wait(1);if(IDX[x.qa])await play(url(x.qa));if(!ok())return;scr(x.n,h,'Готовь ответ','');$('m').insertAdjacentHTML('beforeend','<textarea aria-label="План ответа" placeholder="Здесь можно написать план"></textarea>');const keep=()=>{const t=$('m').querySelector('textarea');return t?E(t.value):''};await cd(180);if(!ok())return;const nt=keep();await ans(x.n,h+(nt?`<p class="zh">${nt.replace(/\n/g,'<br>')}</p>`:''),90);if(!ok())return}
+ const ans=async(n,h,sec)=>{scr(n,h,'请准备','');await play(wav);if(!ok())return;scr(n,h,'● 请说',1);rOn();await cd(sec);rOff()};
+ for(const x of D.S1){scr(x.n,'','🔊 请听','');await wait(1.5);if(!ok())return;await play(url(x.a));await ans(x.n,'',10);await wait(1.5);if(!ok())return}
+ for(const x of D.S2){const h=`<img class="pic" src="${IMG[x.img]}" alt="图片 ${x.n}">`;scr(x.n,h,'请看图片','');await wait(3);if(!ok())return;await ans(x.n,h,15);await wait(1.5);if(!ok())return}
+ for(const x of D.S3){const h=`<p class="zh">${E(x.q)}</p>`;scr(x.n,h,'🔊 请听','');await wait(1);if(IDX[x.qa])await play(url(x.qa));if(!ok())return;scr(x.n,h,'请准备回答','');$('m').insertAdjacentHTML('beforeend','<textarea aria-label="提纲" placeholder="可以在这里写提纲"></textarea>');const keep=()=>{const t=$('m').querySelector('textarea');return t?E(t.value):''};await cd(180);if(!ok())return;const nt=keep();await ans(x.n,h+(nt?`<p class="zh">${nt.replace(/\n/g,'<br>')}</p>`:''),90);if(!ok())return}
  S.spoke=1;if(MR&&MR.state!='inactive'){await new Promise(r=>{MR.onstop=r;MR.stop()});REC=new Blob(CH,{type:MR.mimeType||'audio/webm'})}if(ST)ST.getTracks().forEach(t=>t.stop());removeEventListener('beforeunload',bye);finish()}
 /* ---------- итог ---------- */
 const KEYS=()=>{const k={};D.L1.concat(D.L2,D.L3).forEach(q=>k['q'+q.n]=q.ans);if(D.pass)D.pass.qs.forEach(q=>k['q'+q.n]=q.ans);D.R1.concat(D.R2).forEach(G=>G.qs.forEach(q=>k['q'+q.n]=q.ans));D.R3.forEach(t=>t.qs.forEach(q=>k['q'+q.n]=q.ans));D.W1.forEach(w=>{if(w.n!='例')k['w'+w.n]=w.ans});return k};
@@ -130,7 +130,7 @@ function result(){$('top').classList.remove('on');try{wl&&wl.release()}catch(e){
  document.querySelectorAll('.ag').forEach(b=>b.onclick=()=>ask('Начать заново?','Ответы и разбор ошибок удалятся, баллы останутся в списке попыток.',[['Отмена'],['Начать заново',()=>{removeEventListener('beforeunload',bye);REC=null;localStorage.removeItem(KEY);S=null;intro()},1]]))}
 /* ---------- начало ---------- */
 function intro(){const on=S&&S.stage;$('top').classList.remove('on');$('m').innerHTML=`<a class="home" href="index.html">← Все материалы</a><h1>${on?'Продолжить экзамен':'Экзамен HSK 3'}</h1><p class="m">${E(NAMES[T])}</p>
-${on?'<p>Экзамен уже начат. Время продолжает идти, аудирование пойдёт со следующей записи.</p>':`<p>Всё как на настоящем экзамене: части идут по порядку, время ограничено, ответы и перевод видны только в конце.</p>
+${on?'<p>Экзамен уже начат. Время продолжает идти, аудирование пойдёт со следующей записи.</p>':`<p>Всё как на настоящем экзамене: части идут по порядку, время ограничено, задания только на китайском, ответы и перевод видны в конце.</p>
 <table><tr><td>Аудирование, 1–30<div class="m">Каждая запись звучит два раза. Остановить нельзя.</div></td><td>≈ ${Math.round(left(0)/60)||23} мин</td></tr><tr><td>Проверка ответов аудирования</td><td>5 мин</td></tr><tr><td>Чтение, 31–60</td><td>30 мин</td></tr><tr><td>Письмо, 61–70</td><td>20 мин</td></tr>${D.S1?'<tr><td>Говорение, 1–15<div class="m">После паузы. Нужен микрофон.</div></td><td>≈ 15 мин</td></tr>':''}</table>
 <p>Приготовь наушники, бумагу и ручку. Включи китайскую клавиатуру и убери уведомления. Словарь и переводчик не открывай.</p>`}
 <div class="row"><button class="go" id="st" disabled>Загружаю записи…</button><button id="tst">Проверить звук</button></div>${on?'':tries()}`;

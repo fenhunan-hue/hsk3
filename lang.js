@@ -1,7 +1,7 @@
 /* RU / EN: в английском режиме заменяет русские тексты по словарю en.js; выбор запоминается */
 {let en=false;try{en=localStorage.getItem('lang')=='en'}catch(e){}
 document.write('<style>.lang{position:absolute;top:10px;right:max(12px,env(safe-area-inset-right));z-index:8;display:flex;border:1px solid #8888;border-radius:8px;overflow:hidden;background:light-dark(#fff,#221e1f)}.lang button{all:unset;box-sizing:border-box;min-width:44px;height:40px;text-align:center;font:600 15px/40px system-ui,sans-serif;color:light-dark(#333,#eee);cursor:pointer}.lang button[aria-pressed=true]{background:#c4221c;color:#fff}.lang button:focus-visible{outline:3px solid #1f5c94;outline-offset:-3px}</style>');
-if(en){document.documentElement.lang='en';document.write('<script src="en.js?v=4"><\/script>')}
+if(en){document.documentElement.lang='en';document.write('<script src="en.js?v=5"><\/script>')}
 const cy=/[А-Яа-яЁё]/;
 const one=s=>{const k=s.trim();if(!k)return s;let t=EN[k];if(t===undefined)for(const[r,f]of ENR){const m=k.match(r);if(m){t=typeof f=='string'?k.replace(r,f):f(m,tr);break}}
 return t===undefined?s:s.replace(k,()=>t)};
