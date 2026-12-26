@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ru"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="ru"><head><meta charset="utf-8"><script src="lang.js"></script><meta name="robots" content="noindex,nofollow"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Готовимся к HSK 3</title>
 <meta name="claude:search" content="Учебный сайт для подготовки к HSK 3: тренировка по темам, шесть пробных тестов, тексты учебника, слова и говорение. Всё с озвучкой, пиньинем и русским переводом. Красная шапка с иероглифами в клетках для прописей.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;600;700&display=swap">
@@ -41,6 +41,6 @@ $('b').innerHTML=BK.map(b=>row('book.html#L'+b[0],b[0],b[1],b[2],B[b[0]]?'про
 function text(){const T=G('trsum'),d=new Date(),o=['HSK 3, '+[d.getDate(),d.getMonth()+1].map(x=>String(x).padStart(2,'0')).join('.')];
 TS.forEach(t=>test(t[3]||t[0]).forEach(([n,p])=>o.push(`${t[1]}, ${n} ${p[0]}/${p[1]}`+(p[2].length?`; ошибки: ${p[2].join(', ')}`:''))));
 TP.forEach((t,i)=>{const s=T[t.id];if(s&&s[1])o.push(`Тема ${i+1} (${t.zh}): ${s[0]}/${s[1]}`+(s[3].length?`; ошибки: ${s[3].join(', ')}`:''))});return o.length>1?o.join('\n'):o[0]+'\nПока нет ответов.'}
-$('cp').onclick=async()=>{const t=text(),a=$('ta');a.value=t;a.hidden=false;try{await navigator.clipboard.writeText(t);$('cp').textContent='Скопировано'}catch(e){a.focus();a.select();$('cp').textContent='Выдели и скопируй текст ниже'}};
+$('cp').onclick=async()=>{const t=tl(text()),a=$('ta');a.value=t;a.hidden=false;try{await navigator.clipboard.writeText(t);$('cp').textContent='Скопировано'}catch(e){a.focus();a.select();$('cp').textContent='Выдели и скопируй текст ниже'}};
 draw();addEventListener('pageshow',draw);
 }</script></body></html>
