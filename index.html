@@ -21,7 +21,7 @@ footer{padding:30px 0 50px;color:var(--mute);font-size:15px}@media (prefers-redu
 <nav class="q" aria-label="Разделы"><a href="#train"><b><span>练</span></b>Тренировка</a><a href="#tests"><b><span>考</span></b>Тесты</a><a href="#book"><b><span>读</span></b>Учебник</a><a href="#words"><b><span>词</span></b>Слова</a><a href="#speak"><b><span>说</span></b>Говорение</a></nav></div></header>
 <main class="w">
 <section id="train"><h2>Тренировка по темам</h2><p>Сначала правило, потом задания. Проходи по порядку, по одной теме в неделю.</p><div class="r" id="t"></div></section>
-<section id="exam"><h2>Экзамен</h2><p>Как настоящий HSK 3: части по порядку, с таймером, без подсказок. Письменная часть занимает около 75 минут, говорение — ещё 15. Начинай, когда скажет учитель.</p><div class="r" id="x"></div></section>
+<section id="exam"><h2>Экзамен</h2><p>Как настоящий HSK 3: части по порядку, с таймером, без подсказок. Письменная часть занимает около 75 минут, говорение — ещё 15. Каждый тест можно проходить много раз.</p><div class="r" id="x"></div></section>
 <section id="tests"><h2>Пробные тесты</h2><p>После ответа сразу видно, правильно или нет. Новый тест начинай, когда скажет учитель.</p><div class="r" id="e"></div></section>
 <section id="book"><h2>Учебник 新HSK教程3</h2><p>Все 18 уроков: слова разминки, тексты с записью диктора, пиньинь и перевод.</p><div class="r" id="b"></div></section>
 <section id="words"><h2>Слова</h2><p>Слова, которые мы отметили на уроках.</p><div class="r"><a href="train.html#words"><i>1</i><div>Главные слова<small>чаще всего встречаются в тестах</small></div></a><a href="words1.html"><i>2</i><div>Официальный тест, 31–50<small>слова из заданий</small></div></a><a href="words2.html"><i>3</i><div>Официальный тест, 51–60<small>слова из заданий</small></div></a><a href="h31001.html"><i>4</i><div>H31001: читаем вслух<small>тексты и слова</small></div></a><a href="options.html"><i>5</i><div>Варианты ответов<small>аудирование H31001–H31003</small></div></a></div></section>
@@ -37,9 +37,9 @@ const test=k=>{const r=G(k);return [['ауд.',part(r,1,30,'q')],['чт.',part(r
 const row=(h,n,t,s,e)=>`<a href="${h}"><i>${n}</i><div>${t}<small>${s}</small></div>${e?`<em>${e}</em>`:''}</a>`;
 function draw(){const T=G('trsum'),B=G('jc3done');
 $('t').innerHTML=TP.map((t,i)=>{const s=T[t.id];return row('train.html#'+t.id,i+1,t.ru,t.g,s&&s[1]?`${s[0]} из ${s[2]}`:'')}).join('');
-const X=k=>G('ex_'+k),NEW=['zn1','zn2','sm3'],shut=t=>NEW.includes(t[0])&&!X(t[0]).done&&!Object.keys(G(t[0])).length;
-$('x').innerHTML=[...NEW,'mock','sm1','sm2'].map((k,i)=>{const t=TS.find(t=>t[0]==k),x=X(k),r=x.res;return row('exam.html?t='+k,i+1,t[1],(i<3?'новый тест; ':'')+t[2],r?`ауд. ${r.L[0]}/${r.L[1]}<br>чт. ${r.R[0]}/${r.R[1]}<br>пис. ${r.W[0]}/${r.W[1]}`:x.stage?'не закончен':'')}).join('');
-$('e').innerHTML=TS.map((t,i)=>shut(t)?row('exam.html?t='+t[0],i+1,t[1],'откроется здесь после экзамена','сначала экзамен'):row(t[0]+'.html',i+1,t[1],t[2],test(t[3]||t[0]).map(x=>`${x[0]} ${x[1][0]}/${x[1][1]}`).join('<br>'))).join('');
+const X=k=>G('ex_'+k),H=k=>{const h=G('exh_'+k);return Array.isArray(h)?h:[]};
+$('x').innerHTML=TS.map((t,i)=>{const x=X(t[0]),h=H(t[0]),l=h[h.length-1];return row('exam.html?t='+t[0],i+1,t[1],t[2],(x.stage&&!x.done?'не закончен<br>':'')+(l?`ауд. ${l.L}/30<br>чт. ${l.R}/30<br>попыток: ${h.length}`:''))}).join('');
+$('e').innerHTML=TS.map((t,i)=>row(t[0]+'.html',i+1,t[1],t[2],test(t[3]||t[0]).map(x=>`${x[0]} ${x[1][0]}/${x[1][1]}`).join('<br>'))).join('');
 $('b').innerHTML=BK.map(b=>row('book.html#L'+b[0],b[0],b[1],b[2],B[b[0]]?'пройден':'')).join('')}
 function text(){const T=G('trsum'),d=new Date(),o=['HSK 3, '+[d.getDate(),d.getMonth()+1].map(x=>String(x).padStart(2,'0')).join('.')];
 TS.forEach(t=>test(t[3]||t[0]).forEach(([n,p])=>o.push(`${t[1]}, ${n} ${p[0]}/${p[1]}`+(p[2].length?`; ошибки: ${p[2].join(', ')}`:''))));
