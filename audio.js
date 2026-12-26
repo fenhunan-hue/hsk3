@@ -34,3 +34,18 @@ if(!document.getElementById('rate')){
   if(t.closest('#pp')){e.stopImmediatePropagation();e.preventDefault();if(last&&last.isConnected){cand=last;last.click()}else{AE.currentTime=0;AE.play()}}
   else if(t.closest('#ps')){e.stopImmediatePropagation();played=0;p.classList.remove('keep')}},true)};
  document.readyState==='loading'?addEventListener('DOMContentLoaded',init):init()}
+/* варианты (картинки, реплики, слова, текст) остаются на экране, пока решаешь задания под ними */
+{const css=`.stk{position:sticky;top:0;z-index:6;max-height:44vh;overflow:auto;overscroll-behavior:contain;box-shadow:0 6px 14px -6px rgba(0,0,0,.35)}
+.card.stk{padding:8px 10px}.stk .ln{padding:1px 0;margin:0;border:0}.stk .zh{font-size:17px;line-height:1.4}.stk .kw{gap:4px;margin:0}.stk .chip{font-size:16px;padding:2px 9px;line-height:1.35}.stk .chip .ru,.stk .chip .py{font-size:12px}.stk .lab{font-size:12px}.ch.lt{padding:7px 0;min-width:44px;text-align:center}.chs:has(.lt){gap:5px}
+.stk .pg,.pg.stk{display:grid!important;grid-template-columns:repeat(3,1fr)!important;gap:5px;margin:0}
+.stk .pg figure,.pg.stk figure{position:relative}.stk .pg figcaption,.pg.stk figcaption{position:absolute;left:0;bottom:0;padding:0 7px;font-size:16px;line-height:22px;background:#fff;color:#b3261e;border-radius:0 7px 0 0;border:0}
+.pg.stk{background:var(--bg,#fff);padding:6px 0;z-index:6}
+.stk img.pic{max-height:38vh!important;width:auto;max-width:100%;margin:0 auto;display:block}
+@media(min-width:700px){.stk .pg,.pg.stk{grid-template-columns:repeat(6,1fr)!important}}`;
+const go=r=>{r.querySelectorAll('.ch').forEach(c=>{if(c.textContent.trim().length===1)c.classList.add('lt')});const wrap=(o,ok)=>{const g=document.createElement('div');g.className='stg';o.before(g);let n=g.nextElementSibling;while(n&&(n===o||ok(n))){const x=n.nextElementSibling;g.append(n);n=x}o.classList.add('stk')};
+ const q=c=>c&&c.matches('.card')&&c.querySelector('.ch');
+ [...r.querySelectorAll('.card')].forEach(c=>{if(c.closest('.stg')||q(c)||!q(c.nextElementSibling))return;const n=c.querySelector('.n');if(n&&n.textContent.trim()==='例')return;wrap(c,q)});
+ [...r.querySelectorAll('.pg')].forEach(p=>{if(!p.closest('.stg')&&p.nextElementSibling&&p.nextElementSibling.matches('.it'))wrap(p,x=>x.matches('.it'))})};
+const init=()=>{const r=document.getElementById('main')||document.getElementById('m');if(!r)return;const s=document.createElement('style');s.textContent=css;document.head.append(s);
+ new MutationObserver(()=>go(r)).observe(r,{childList:true});go(r)};
+document.readyState==='loading'?addEventListener('DOMContentLoaded',init):init()}
