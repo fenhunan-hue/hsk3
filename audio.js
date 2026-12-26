@@ -21,3 +21,16 @@ if(!document.getElementById('rate')){
   b.onclick=e=>{e.stopPropagation();slow=slow?0:1;try{localStorage.setItem('slow',slow)}catch(e){}rate();d()};d();st?st.before(b):p.append(b)};
  rate();AE.addEventListener('loadedmetadata',rate);AE.addEventListener('play',rate);
  document.readyState==='loading'?addEventListener('DOMContentLoaded',add):add()}
+/* нижняя панель не исчезает, когда запись кончилась: можно сменить скорость и послушать ещё раз; ✕ закрывает */
+{const init=()=>{const p=document.getElementById('player')||document.getElementById('pl');if(!p)return;
+ const pp=document.getElementById('pp'),ps=document.getElementById('ps'),on=()=>p.classList.contains('show')||p.classList.contains('on');
+ let cand=null,last=null,played=0;const st=document.createElement('style');st.textContent='#player.keep,#pl.keep{display:flex}#pn{min-width:0}#pp,#ps{white-space:nowrap}';document.head.append(st);
+ AE.addEventListener('play',()=>{played=1;if(cand)last=cand});
+ new MutationObserver(()=>{if(on()){ps.textContent='⏹';ps.setAttribute('aria-label','Стоп')}
+  else if(played){if(!p.classList.contains('keep'))p.classList.add('keep');if(pp.textContent!=='↻ Ещё раз')pp.textContent='↻ Ещё раз';ps.textContent='✕';ps.setAttribute('aria-label','Закрыть панель')}}).observe(p,{attributes:true,attributeFilter:['class']});
+ document.addEventListener('click',e=>{const t=e.target;
+  if(!p.contains(t)){const b=t.closest('button,mark,[data-a],.say,.chip');if(b)cand=b;return}
+  if(on())return;
+  if(t.closest('#pp')){e.stopImmediatePropagation();e.preventDefault();if(last&&last.isConnected){cand=last;last.click()}else{AE.currentTime=0;AE.play()}}
+  else if(t.closest('#ps')){e.stopImmediatePropagation();played=0;p.classList.remove('keep')}},true)};
+ document.readyState==='loading'?addEventListener('DOMContentLoaded',init):init()}
