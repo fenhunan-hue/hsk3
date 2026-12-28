@@ -58,5 +58,5 @@ document.addEventListener('click',e=>{let b;
  if(b=e.target.closest('.tab')){view=b.dataset.v;stopA();render();scrollTo({top:0});return}
  if(b=e.target.closest('[data-peek]'))b.classList.toggle('show')});
 ['hp','hr'].forEach(id=>document.getElementById(id).onchange=e=>{document.body.classList.toggle(id=='hp'?'hide-py':'hide-ru',e.target.checked);document.querySelectorAll('.show').forEach(x=>x.classList.remove('show'))});
-if(location.hash=='#hw')view='h';render();
+if(location.hash=='#hw')view='h';if(location.hash=='#w')view='w';render();
 </script></body></html>
